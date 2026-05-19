@@ -1,0 +1,385 @@
+/* ============================================================
+   style.css - ملف التنسيق الكامل للآلة الحاسبة
+   الطالب: [اسمك هنا] | مادة: Web Development
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS Variables - متغيرات الألوان والقيم الثابتة
+      نستخدمها لتسهيل التعديل لاحقاً من مكان واحد
+   ============================================================ */
+:root {
+  --bg-page:        #0d0f1a;       /* خلفية الصفحة الداكنة */
+  --bg-calc:        #13172a;       /* خلفية الآلة الحاسبة */
+  --bg-display:     #080b14;       /* خلفية الشاشة */
+  --bg-num:         #1c2240;       /* خلفية أزرار الأرقام */
+  --bg-num-hover:   #252c50;       /* hover على أزرار الأرقام */
+  --bg-op:          #1a2a4a;       /* خلفية أزرار العمليات */
+  --bg-op-hover:    #1e3360;       /* hover على أزرار العمليات */
+  --color-accent:   #00d4ff;       /* اللون الأزرق المميز */
+  --color-orange:   #ff6b35;       /* اللون البرتقالي للـ AC */
+  --color-red:      #ff3d71;       /* اللون الأحمر للـ Delete */
+  --color-equals:   #00d4ff;       /* لون زر المساواة */
+  --color-text:     #e0e8ff;       /* لون النص العام */
+  --color-dim:      #5a6490;       /* لون النص الثانوي الخافت */
+  --border-radius:  16px;          /* دائرية الزوايا */
+  --shadow-glow:    0 0 30px rgba(0, 212, 255, 0.15); /* ظل مضيء */
+  --font-mono:      'Share Tech Mono', monospace;      /* خط الأرقام */
+  --font-ui:        'Exo 2', sans-serif;               /* خط الواجهة */
+  --transition:     all 0.18s ease;                    /* سرعة الانتقال */
+}
+
+
+/* ============================================================
+   2. Reset & Base - إعادة ضبط الإعدادات الافتراضية للمتصفح
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* يجعل padding لا يؤثر على حجم العنصر */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-page);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;  /* توسيط أفقي */
+  align-items: center;      /* توسيط رأسي */
+  min-height: 100vh;
+  padding: 20px;
+
+  /* خلفية بنقاط دقيقة لإضافة عمق بصري */
+  background-image: radial-gradient(circle, #1a1f3a 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+
+/* ============================================================
+   3. Page Wrapper - الغلاف الرئيسي للمحتوى
+   ============================================================ */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+
+/* ============================================================
+   4. Page Title - عنوان الصفحة
+   ============================================================ */
+.page-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 8px;
+  color: var(--color-dim);
+  text-transform: uppercase;
+}
+
+/* الجزء المميز من العنوان يأخذ اللون الأزرق */
+.page-title span {
+  color: var(--color-accent);
+}
+
+
+/* ============================================================
+   5. Calculator - الحاوية الرئيسية للآلة الحاسبة
+   ============================================================ */
+.calculator {
+  background: var(--bg-calc);
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;          /* أقصى عرض للشاشة الكبيرة */
+
+  /* ظل مميز حول الآلة الحاسبة */
+  box-shadow:
+    var(--shadow-glow),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+
+  /* إطار خفيف يعطي شعور احترافي */
+  border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+
+/* ============================================================
+   6. Display - شاشة عرض الأرقام والعمليات
+   ============================================================ */
+.display {
+  background: var(--bg-display);
+  border-radius: var(--border-radius);
+  padding: 20px 20px 16px;
+  margin-bottom: 20px;
+  min-height: 110px;
+
+  /* نعرض المحتوى في عمود ويبدأ من الأسفل */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;       /* محاذاة النص لليمين */
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 212, 255, 0.08);
+
+  /* ظل داخلي يجعل الشاشة تبدو غائرة */
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* سطر العملية الحالية (أعلى الشاشة) */
+.display-expression {
+  font-family: var(--font-mono);
+  font-size: 2.4rem;
+  color: var(--color-text);
+  word-break: break-all;       /* يكسر الأرقام الطويلة جداً */
+  line-height: 1.2;
+  transition: var(--transition);
+  min-height: 1.2em;
+}
+
+/* سطر العملية السابقة (أسفل الشاشة بلون خافت) */
+.display-result {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--color-dim);
+  margin-top: 4px;
+  min-height: 1.2em;
+}
+
+
+/* ============================================================
+   7. Buttons Grid - شبكة الأزرار باستخدام CSS Grid
+   ============================================================ */
+.buttons-grid {
+  display: grid;
+
+  /* 4 أعمدة متساوية */
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px; /* المسافة بين الأزرار */
+}
+
+
+/* ============================================================
+   8. Button Base - التنسيق الأساسي المشترك لكل الأزرار
+   ============================================================ */
+.btn {
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0;
+  height: 68px;              /* ارتفاع ثابت للأزرار */
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;           /* شكل المؤشر عند التحويم */
+  outline: none;
+  position: relative;
+  overflow: hidden;          /* لإخفاء تأثير الـ ripple خارج الزر */
+
+  /* انتقال سلس عند الـ hover والـ active */
+  transition: var(--transition);
+
+  /* إطار خفيف يعطي عمقاً */
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* تأثير لمعة متحركة عند تحويم الماوس */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+  transition: left 0.4s ease;
+}
+
+.btn:hover::before {
+  left: 140%; /* تحريك اللمعة من اليسار لليمين */
+}
+
+/* تأثير الضغط - يصغر الزر قليلاً */
+.btn:active {
+  transform: scale(0.93);
+}
+
+
+/* ============================================================
+   9. Button Types - أنواع الأزرار ولون كل نوع
+   ============================================================ */
+
+/* أزرار الأرقام (0-9) */
+.btn-number {
+  background: var(--bg-num);
+  color: var(--color-text);
+}
+.btn-number:hover {
+  background: var(--bg-num-hover);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* أزرار العمليات (+ - × ÷ %) */
+.btn-operator {
+  background: var(--bg-op);
+  color: var(--color-accent);
+  font-size: 1.3rem;
+}
+.btn-operator:hover {
+  background: var(--bg-op-hover);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+}
+
+/* زر AC (Clear All) - لون برتقالي لأنه عملية حذف مهمة */
+.btn-clear {
+  background: rgba(255, 107, 53, 0.12);
+  color: var(--color-orange);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.btn-clear:hover {
+  background: rgba(255, 107, 53, 0.25);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.25);
+}
+
+/* زر Delete (⌫) - لون أحمر */
+.btn-delete {
+  background: rgba(255, 61, 113, 0.12);
+  color: var(--color-red);
+  font-size: 1.3rem;
+}
+.btn-delete:hover {
+  background: rgba(255, 61, 113, 0.25);
+  box-shadow: 0 4px 20px rgba(255, 61, 113, 0.25);
+}
+
+/* زر الصفر - يأخذ عرض خليتين بدل خلية واحدة */
+.btn-zero {
+  grid-column: span 2; /* هذا هو سبب استخدام CSS Grid */
+}
+
+/* زر المساواة (=) - الأبرز في الآلة الحاسبة */
+.btn-equals {
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  /* ظل مضيء أزرق */
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.35);
+}
+.btn-equals:hover {
+  background: linear-gradient(135deg, #33ddff, #00bfee);
+  box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+  transform: translateY(-1px); /* يرتفع قليلاً عند الـ hover */
+}
+.btn-equals:active {
+  transform: scale(0.93) translateY(0);
+}
+
+
+/* ============================================================
+   10. Footer - نص أسفل الصفحة
+   ============================================================ */
+.footer-text {
+  font-size: 0.78rem;
+  color: var(--color-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+
+/* ============================================================
+   11. Animation - أنيميشن ظهور الآلة الحاسبة عند تحميل الصفحة
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* يبدأ من الأسفل */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* يصل لموضعه الطبيعي */
+  }
+}
+
+.calculator {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* أنيميشن فلاشة الشاشة عند الخطأ */
+@keyframes errorFlash {
+  0%, 100% { background: var(--bg-display); }
+  50%       { background: rgba(255, 61, 113, 0.15); } /* وميض أحمر */
+}
+
+.display.error {
+  animation: errorFlash 0.4s ease;
+}
+
+/* أنيميشن تكبير الرقم عند الإدخال */
+@keyframes popIn {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.display-expression.pop {
+  animation: popIn 0.12s ease;
+}
+
+
+/* ============================================================
+   12. Responsive Design - التصميم المتجاوب للموبايل
+   ============================================================ */
+
+/* شاشات صغيرة جداً (أقل من 400px) */
+@media (max-width: 400px) {
+  .calculator {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .buttons-grid {
+    gap: 9px;
+  }
+
+  .btn {
+    height: 60px;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .display-expression {
+    font-size: 2rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+  }
+}
+
+/* شاشات المتوسطة (تابلت وما فوق) */
+@media (min-width: 600px) {
+  .calculator {
+    padding: 28px;
+  }
+
+  .btn {
+    height: 74px;
+    font-size: 1.2rem;
+  }
+
+  .display-expression {
+    font-size: 2.8rem;
+  }
+}

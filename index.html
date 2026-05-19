@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <!-- ==========================================
+       Meta Tags - إعدادات الصفحة الأساسية
+       ========================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator | آلة حاسبة</title>
+
+  <!-- ربط ملف CSS الخارجي -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- استيراد خط مميز من Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ==========================================
+       Main Wrapper - الغلاف الرئيسي للصفحة
+       ========================================== -->
+  <div class="page-wrapper">
+
+    <!-- العنوان الرئيسي للمشروع -->
+    <h1 class="page-title">CALC<span>ULATOR</span></h1>
+
+    <!-- ==========================================
+         Calculator Container - حاوية الآلة الحاسبة
+         ========================================== -->
+    <div class="calculator">
+
+      <!-- ==========================================
+           Display Section - قسم الشاشة
+           ========================================== -->
+      <div class="display">
+        <!-- سطر العملية الحسابية الحالية (مثال: 5 + 3) -->
+        <div class="display-expression" id="expression">0</div>
+        <!-- سطر النتيجة أو الرقم المدخل حالياً -->
+        <div class="display-result" id="result"></div>
+      </div>
+
+      <!-- ==========================================
+           Buttons Grid - شبكة الأزرار باستخدام CSS Grid
+           ========================================== -->
+      <div class="buttons-grid">
+
+        <!-- ===== الصف الأول: أزرار التحكم ===== -->
+
+        <!-- زر مسح الكل (Clear All) -->
+        <button class="btn btn-clear" id="btn-clear" onclick="clearAll()">AC</button>
+
+        <!-- زر حذف آخر رقم (Delete) -->
+        <button class="btn btn-delete" id="btn-delete" onclick="deleteLast()">⌫</button>
+
+        <!-- زر النسبة المئوية -->
+        <button class="btn btn-operator" onclick="inputPercent()">%</button>
+
+        <!-- زر القسمة -->
+        <button class="btn btn-operator" onclick="inputOperator('/')">÷</button>
+
+        <!-- ===== الصف الثاني: أرقام 7, 8, 9 والضرب ===== -->
+        <button class="btn btn-number" onclick="inputNumber('7')">7</button>
+        <button class="btn btn-number" onclick="inputNumber('8')">8</button>
+        <button class="btn btn-number" onclick="inputNumber('9')">9</button>
+        <button class="btn btn-operator" onclick="inputOperator('*')">×</button>
+
+        <!-- ===== الصف الثالث: أرقام 4, 5, 6 والطرح ===== -->
+        <button class="btn btn-number" onclick="inputNumber('4')">4</button>
+        <button class="btn btn-number" onclick="inputNumber('5')">5</button>
+        <button class="btn btn-number" onclick="inputNumber('6')">6</button>
+        <button class="btn btn-operator" onclick="inputOperator('-')">−</button>
+
+        <!-- ===== الصف الرابع: أرقام 1, 2, 3 والجمع ===== -->
+        <button class="btn btn-number" onclick="inputNumber('1')">1</button>
+        <button class="btn btn-number" onclick="inputNumber('2')">2</button>
+        <button class="btn btn-number" onclick="inputNumber('3')">3</button>
+        <button class="btn btn-operator" onclick="inputOperator('+')">+</button>
+
+        <!-- ===== الصف الخامس: الصفر والفاصلة والمساواة ===== -->
+
+        <!-- زر الصفر يأخذ عرضين (span 2) -->
+        <button class="btn btn-number btn-zero" onclick="inputNumber('0')">0</button>
+
+        <!-- زر النقطة العشرية -->
+        <button class="btn btn-number" onclick="inputDecimal()">.</button>
+
+        <!-- زر المساواة - أبرز زر في الآلة الحاسبة -->
+        <button class="btn btn-equals" onclick="calculate()">=</button>
+
+      </div>
+      <!-- نهاية شبكة الأزرار -->
+
+    </div>
+    <!-- نهاية حاوية الآلة الحاسبة -->
+
+    <!-- اسم المشروع الجامعي -->
+    <p class="footer-text">Ezz Ahmed</p>
+
+  </div>
+  <!-- نهاية الغلاف الرئيسي -->
+
+  <!-- ربط ملف JavaScript الخارجي -->
+  <script src="script.js"></script>
+
+</body>
+</html>
